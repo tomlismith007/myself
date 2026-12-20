@@ -1,5 +1,5 @@
 /* ==========================================================================
-   李瑞祥个人主页 — 设计系统 v2.2
+   tom 个人主页 — 设计系统 v2.2
    自然光照层级：底色柔和净白 · 卡片为至纯白（更亮、更透光） · 黑曜石高质感按键
    ========================================================================== */
 
@@ -7,7 +7,6 @@
   /* 主色基调：底色为雅致柔和净白（~97.5% 明度），卡片为至纯白（100% 明度）
      遵循真实物理光照规律：抬升的卡片离光源更近，因而更明亮、更凸显 */
   --bg: #F6F8F7;
-  --bg-subtle: #F2F5F3;
   --surface-card: #FFFFFF;     /* 卡片为纯白，在柔白底色上自然发光浮起 */
   --neutral-soft: #EEF2F0;     /* 默认标签底色 */
 
@@ -42,10 +41,6 @@
   --shadow-pop:
     0 3px 8px rgba(15, 23, 19, 0.03),
     0 18px 36px -6px rgba(15, 23, 19, 0.09);
-
-  --shadow-featured:
-    0 2px 6px rgba(5, 150, 105, 0.06),
-    0 18px 36px -8px rgba(5, 150, 105, 0.14);
 
   --shadow-nav:
     0 4px 20px -4px rgba(15, 23, 19, 0.04),
@@ -228,32 +223,6 @@ svg.icon {
 }
 .btn-sm { height: 36px; padding: 0 16px; font-size: 13px; }
 
-/* 主 CTA 胶囊：深曜石黑底 + 纯白文字 + 顶部内光倒角 + 沉稳软阴影 */
-.btn-primary {
-  background-color: var(--btn-dark);
-  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0) 100%);
-  color: #FFFFFF;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22),
-              0 2px 4px rgba(0, 0, 0, 0.08),
-              0 8px 20px -4px rgba(17, 24, 39, 0.28);
-}
-.btn-primary:hover {
-  transform: translateY(-1.5px) translateZ(0);
-  background-color: var(--btn-dark-hover);
-  color: #FFFFFF;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.32),
-              0 4px 8px rgba(0, 0, 0, 0.12),
-              0 14px 28px -6px rgba(17, 24, 39, 0.38);
-}
-.btn-primary:active {
-  transform: translateY(0) scale(0.98) translateZ(0);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16),
-              0 1px 2px rgba(0, 0, 0, 0.1),
-              0 4px 10px -2px rgba(17, 24, 39, 0.24);
-}
-.btn-primary .icon { color: #FFFFFF; }
-
 /* 次级幽灵胶囊：纯白高光底面 + 细炭黑描边 */
 .btn-ghost {
   background: #FFFFFF;
@@ -435,23 +404,19 @@ svg.icon {
   transform: scale(0.5);
   color: var(--brand);
 }
-.hero-email-capsule.btn-copied,
-.hero-email-capsule.is-copied {
+.hero-email-capsule.btn-copied {
   border-color: var(--brand) !important;
   background: #FFFFFF !important;
 }
-.hero-email-capsule.btn-copied .capsule-copy-action,
-.hero-email-capsule.is-copied .capsule-copy-action {
+.hero-email-capsule.btn-copied .capsule-copy-action {
   background: var(--brand-soft);
   color: var(--brand);
 }
-.hero-email-capsule.btn-copied .capsule-copy-action .icon-copy,
-.hero-email-capsule.is-copied .capsule-copy-action .icon-copy {
+.hero-email-capsule.btn-copied .capsule-copy-action .icon-copy {
   opacity: 0;
   transform: scale(0.5);
 }
-.hero-email-capsule.btn-copied .capsule-copy-action .icon-check,
-.hero-email-capsule.is-copied .capsule-copy-action .icon-check {
+.hero-email-capsule.btn-copied .capsule-copy-action .icon-check {
   opacity: 1;
   transform: scale(1);
 }
@@ -544,7 +509,7 @@ svg.icon {
   display: flex;
   align-items: center;
   width: max-content;
-  animation: eventStreamRun 50s linear infinite;
+  animation: eventStreamRun 35s linear infinite;
   will-change: transform;
 }
 @media (hover: hover) {
@@ -763,25 +728,6 @@ svg.icon {
   background: var(--brand);
 }
 .tl-metrics { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
-
-/* 核心重点项目卡片：纯白底面 + 专属翡翠微光外边框与深邃投影 */
-.tl-featured {
-  background: #FFFFFF;
-  border-color: rgba(5, 150, 105, 0.35);
-  box-shadow: var(--shadow-featured);
-}
-@media (hover: hover) {
-  .tl-featured:hover {
-    box-shadow: 0 4px 14px rgba(5, 150, 105, 0.08), 0 22px 42px -8px rgba(5, 150, 105, 0.20);
-    border-color: rgba(5, 150, 105, 0.55);
-  }
-}
-.tag-hot {
-  background: #111827;
-  color: #FFFFFF;
-  border-color: transparent;
-  box-shadow: 0 2px 6px -1px rgba(0, 0, 0, 0.25);
-}
 
 /* ==========================================================================
    作品集
@@ -1394,10 +1340,10 @@ svg.icon {
   white-space: nowrap;
 }
 
-/* 下半部分：4 列紧凑小卡片 */
+/* 下半部分：3 列紧凑小卡片 */
 .bento-bottom-row {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   gap: 16px;
 }
 .bento-small-card {
@@ -1467,7 +1413,7 @@ svg.icon {
    联系
    ========================================================================== */
 .contact-grid {
-  display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px;
+  display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px;
   max-width: 900px; margin: 0 auto;
 }
 .contact-card {
@@ -1490,8 +1436,6 @@ svg.icon {
   position: relative; z-index: 1;
 }
 .footer-meta { margin-top: 4px; }
-.footer-meta a { color: var(--ink-2); font-weight: 500; }
-.footer-meta a:hover { color: #111827; }
 
 .toast {
   position: fixed; left: 50%; bottom: 32px; z-index: 90;
@@ -1509,7 +1453,6 @@ svg.icon {
    响应式断点
    ========================================================================== */
 @media (max-width: 960px) {
-  .hero-stats { grid-template-columns: repeat(2, 1fr); }
   .projects-grid { grid-template-columns: 1fr; }
   .skills-grid { grid-template-columns: 1fr; }
   .skills-fan-stage { height: 500px; }

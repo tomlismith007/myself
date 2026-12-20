@@ -1,4 +1,4 @@
-/* 李瑞祥个人主页 — 动效 / 导航高亮 / 进度条兼容 / 复制交互 (v2.0) */
+/* tom 个人主页 — 动效 / 导航高亮 / 进度条兼容 / 复制交互 (v2.0) */
 (function () {
   'use strict';
 
@@ -132,38 +132,16 @@
     toastTimer = setTimeout(function () { toast.classList.remove('show'); }, 2000);
   }
 
-  function copyText(text) {
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      return navigator.clipboard.writeText(text);
-    }
-    return new Promise(function (resolve, reject) {
-      var ta = document.createElement('textarea');
-      ta.value = text;
-      ta.style.position = 'fixed';
-      ta.style.opacity = '0';
-      document.body.appendChild(ta);
-      ta.select();
-      try {
-        document.execCommand('copy') ? resolve() : reject(new Error('copy failed'));
-      } catch (e) {
-        reject(e);
-      } finally {
-        document.body.removeChild(ta);
-      }
-    });
-  }
-
   document.querySelectorAll('[data-copy]').forEach(function (btn) {
     btn.addEventListener('click', function () {
       var textToCopy = btn.getAttribute('data-copy');
       var toastMessage = btn.getAttribute('data-toast') || '已复制';
 
-      copyText(textToCopy).then(function () {
+      navigator.clipboard.writeText(textToCopy).then(function () {
         showToast(toastMessage);
 
         /* 触觉按钮反馈：临时给按钮增加已复制状态 */
         btn.classList.add('btn-copied');
-        var originText = btn.innerHTML;
         setTimeout(function () {
           btn.classList.remove('btn-copied');
         }, 1600);
@@ -441,7 +419,6 @@
     var isHovered = false;
     var lastInteractionTime = performance.now();
     var autoDriftSpeed = -0.012; // 极缓速度：约 10 秒平移一张卡片，静谧悠闲
-    var prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     stage.addEventListener('mouseenter', function () {
       isHovered = true;
@@ -453,7 +430,7 @@
     });
 
     function autoDriftLoop() {
-      if (!prefersReducedMotion && !isHovered && !isDown && !rafId && !document.hidden) {
+      if (!reduced && !isHovered && !isDown && !rafId && !document.hidden) {
         if (performance.now() - lastInteractionTime > 800) {
           currentAngle += autoDriftSpeed;
           renderWheel(currentAngle);
