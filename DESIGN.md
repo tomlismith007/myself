@@ -1,50 +1,63 @@
-# DESIGN.md — 「极简自然光照」UI 风格 Spec v2.2
+# DESIGN.md — portfolio-v3「日光花穹与藤廊」
 
-> 个人主页设计系统 · tom · AI Agent 产品研发
-> 核心理念：底色柔和净白 · 卡片为至纯白（光照层级自然向上发光） · 翡翠微光流动 · 黑曜石质感行为按键
+> 个人主页设计系统 · tom · AI 全栈开发工程师
+> Seed Reference: `seed:9713ce3327b6e39e` · Taste-Skill Direction: `pinned-poster` (seed `692636192`)
+> Mode: Experience / Persuade
 
-## 1. 设计原则
+## 1. 视觉世界与核心张力
 
-1. **自然物理光照规律（卡片更亮，绝不比背景暗）**：
-   - 遵循人眼对物理界光影的真实直觉：抬升在空中的实体卡片距离光源更近，表面反射更充分，因此**卡片必须使用至纯白（#FFFFFF，100% 明度）**；
-   - 处于下沉基底的画布底色采用**柔和净白（#F6F8F7，~97.5% 明度）**；
-   - 纯白卡片在柔白底面上自然发光、向上浮起，轮廓由超轻量微边框（`rgba(20,36,26,0.07)`）与软弥散阴影勾勒，层次清晰通透，彻底告别“灰暗卡片陷在白底里”的下沉感。
-2. **顶层无缝流动的绿**：极光微光容器从页面顶端（`y = 0`）完整铺开，由 3 团半透明薄荷与翡翠微光缓慢漂移，自然渗透到半透导航胶囊后方，彻底消除任何边缘空白断层。
-3. **黑曜石高质感行为按键**：外链行为按键（作品卡与推荐卡的 GitHub 胶囊）采用深曜石深碳色（`#111827`）搭配纯白文字（对比度 > 15:1），悬停加深至纯黑；页面主操作（复制邮箱等）为纯白微边框幽灵胶囊，复制成功时瞬时反色为黑曜石底，形成清晰的触感反馈。克制高雅，不使用刺眼的彩色按键。
-4. **黄金人像比例与全端居左**：头像等比优化至 160×224（平板 140×196，手机端 96×134），全端始终保持在左侧。手机端紧邻右侧呈现姓名与职业，消除多余空白。
+- **世界观**：**日光花穹与藤廊（Sunlit Canopy & Living Corridor）**。
+- **核心概念**：用用户自备的 100svh 全出血仰拍藤本月季蓝天视频与原生透明左侧花墙（自然生命力、生长感），对照极度克制、无阴影、无 1px 描边盒子的雾白与深松绿建筑排版（工程确定性、可编排、可自愈）。
+- **明确拒绝**：白底圆角卡片网格、顶部极光光斑、毛玻璃导航胶囊、标题上方小胶囊（eyebrow）、`01/02/03` 编号、装饰渐变与静态阴影。
 
-## 2. 色彩 Tokens
+## 2. 色彩 Tokens（全暖白与日光亚麻体系，彻底去除深墨绿）
 
-| Token | 值 | 用途 |
+| Token | 值 | 角色 |
 | --- | --- | --- |
-| `--bg` | `#F6F8F7` | 页面基底画布（柔和净白） |
-| `--surface-card` | `#FFFFFF` | 卡片表面（至纯白，高于背景明度） |
-| `--neutral-soft` | `#EEF2F0` | 默认标签底色、品牌字底 |
-| `--ink` | `#0F1713` | 主文字（深邃墨林黑） |
-| `--ink-2` | `#46534C` | 次级文字 |
-| `--ink-3` | `#829088` | 辅助文字、时间戳、荣誉副标 |
-| `--line` | `rgba(20, 36, 26, 0.07)` | 精工微边框 |
-| `--line-strong` | `rgba(20, 36, 26, 0.12)` | 强调微边框（头像框、幽灵按键描边） |
-| `--brand` | `#059669` | 鲜明翡翠绿（脉冲点、时间线节点、装饰高光） |
-| `--brand-deep` | `#047857` | 深翡翠（状态标签文字、图标前景） |
-| `--brand-soft` | `#E6F4ED` | 浅薄荷净底（状态标签、项目图标底） |
-| `--btn-dark` | `#111827` | 黑曜石行为按键底色 |
-| `--btn-dark-hover` | `#000000` | 黑曜石按键悬停加深 |
+| `--bg` | `#FAF8F4` | 主画布：日光暖白棉纸（与透明月季亮边缘自然融合） |
+| `--surface` | `#F2EFE9` | 次级色带：柔暖亚麻浅石色（作品集、交互舞台、Skills、技术栈、页脚） |
+| `--surface-strong` | `#E7E2D9` | 浅暖石悬停态与衬底 |
+| `--ink` | `#1E1D1B` | 主文字：深炭黑（对比度 > 16:1） |
+| `--muted` | `#5A5650` | 次级说明：暖灰石墨（对比度 > 6.4:1） |
+| `--dark` | `#1E1D1B` | 主行为按钮底色（搭配 `--dark-ink: #FAF8F4`） |
+| `--accent` | `#9A3B4A` | 玫瑰茜红（采自月季深花瓣，用于副标、时间、指标与链接强调，对比度 > 6.0:1） |
+| `--accent-light` | `#F4B8C2` | 浅粉花瓣高光（首屏悬停与选中高亮） |
 
-## 3. 组件清单与交互
+## 3. 排版系统（严格 2 字体 × 5 字阶）
 
-- **毛玻璃导航胶囊**：吸顶 `sticky`，半透白 + `backdrop-blur`，ScrollSpy 高亮当前区块；≤ 640px 时导航链接收敛隐藏，仅保留品牌标识。
-- **Hero 居左网格**：头像标识 + 文案 + 流动时间线长河，全端头像严格居左。
-- **经历时间线**：翡翠渐变流光轨道 + 品牌色圆形节点，卡片式条目承载教育、实习、项目、科研与竞赛。
-- **作品卡**：图标 + 技术标签 + 描述，底部黑曜石 GitHub 行为胶囊（新窗口打开，`rel="noopener"`）。
-- **Agent Skills 扇形轮盘**：超大曲率半径圆弧排布，物理惯性拖拽（鼠标 / 触摸）+ 空闲缓慢环境漂移；`prefers-reduced-motion` 时停止漂移，仅保留点击跳转。
-- **荣誉胶囊网格**：3 / 2 / 1 列响应式胶囊条目，图标 + 名称 + 来源。
-- **滚动进度条**：CSS `animation-timeline: scroll()` 原生驱动，旧浏览器由 JS 降级为 rAF 监听。
-- **进场动效**：`IntersectionObserver` 渐进增强（`.reveal`），JS 未运行时内容默认可见，杜绝白屏。
-- **复制交互**：Clipboard API，Toast 提示 + 按钮黑曜石反色触感反馈。
+- **Display**：自托管子集化 `TomSerif`（`Noto Serif SC` Variable Subset，262 KB），字重 `700`，字距 `-0.025em`，行高 `1.08–1.12`。
+- **Body & UI**：自托管子集化 `TomSans`（`Noto Sans SC` Variable Subset，193 KB），字重 `400–600`，行高 `1.62`。
+- **5 级字阶**：
+  - `--step-display`: `clamp(2.5rem, 4.6vw, 4.5rem)`
+  - `--step-title`: `clamp(1.875rem, 3vw, 2.75rem)`
+  - `--step-head`: `clamp(1.375rem, 1.75vw, 1.625rem)`
+  - `--step-body`: `1.0625rem` (17px)
+  - `--step-small`: `0.875rem` (14px)
+- 所有工程指标启用 `font-variant-numeric: tabular-nums`，所有标题启用 `text-wrap: balance` 且全端严格不超过 2 行。
 
-## 4. 无障碍
+## 4. 空间结构与左侧花廊系统
 
-- 全站遵循 `prefers-reduced-motion`：关闭极光漂移、时间线流光、脉冲与进场动效；
-- 提供跳转链接（skip-link）、`:focus-visible` 焦点环，装饰性图标统一 `aria-hidden`；
-- 主文案使用 `--ink` / `--ink-2` 保证可读性，`--ink-3` 仅用于时间戳、副标等弱化信息。
+- **全站统一对称外边距**：`--gutter: clamp(20px, 3.5vw, 56px)`。
+- **首屏（`#top`）**：完整 `100svh` 全出血视频舞台（`hero-canopy.mp4` + `hero-canopy-poster.jpg`），顶部悬浮居中白色半透明毛玻璃圆角胶囊导航（用户指定风格，高对比度深林炭黑字 + 胶囊形复制邮箱按钮），仅在左下文字下方叠加中性暗部护字蒙层，让上方花穹蓝天完整通透；无背景视频控制按钮（保留 `prefers-reduced-motion` 自动静止）。
+- **跨缝连贯 S 型花廊系统（Zero `repeat-y`）**：
+  - 首屏视频底缘衔接横向顶部垂挂花幔（`rose-top-garland.webp`），左上无缝汇入超长左侧连贯花墙（`rose-left-long.webp`），无切缝跨过概览区与 `edu_agent`；
+  - `edu_agent` 与 `jsrev` 之间由连续 S 型波浪横藤桥（`rose-seam-bridge.webp`）从左横渡至右缘，无缝接入右侧专属攀援花墙（`rose-right-vine.webp`），跨缝贯通 `jsrev` 与 Agent 方法推演区；
+  - 方法区与 Skills 交界处由镜像横藤桥回摆收轻，页脚以逆光大花特写（`rose-macro-backlit.webp`）收尾。移动端收敛隐藏两侧与横藤，保留首屏视频、轻垂顶幔与页脚大花。
+- **页脚收束（`#contact`）**：采用大特写逆光月季（`rose-macro-backlit.webp`）贴左下收尾，与右侧深松联系区构成画册式终章。
+
+## 5. 互动、动效与无障碍
+
+- **核心实时互动（The Live Thing）**：`Agent 怎样把不确定变稳定`（`#method`）交互式链路推演面板，支持切换 4 条真实落地链路（多路混合 RAG、三层中间件自愈、`jsrev` 双引擎逆向、企业多源薪资自动核算），含完整键盘可达性与无 JS 默认内容兜底。
+- **Skills 联动索引**：左侧 `sticky` 详情聚光栏 + 右侧 6 项无框列表；平板与手机端自动切换为行内手风琴展开。
+- **渐进动效与减弱动态**：`IntersectionObserver` 错峰进场（`.js-ready` 渐进增强，无 JS 默认可见）、花廊轻量垂直视差、背景视频显式暂停/播放开关、`prefers-reduced-motion` 下自动暂停视频并关闭位移动效。
+
+## 6. 资产来源与体积记录（Provenance）
+
+所有视觉素材均为用户自有资产，并经 Pillow 裁切与无损品质优化（总图片体积由 26.0 MB 压缩至 1.04 MB）：
+- `assets/media/hero-canopy.mp4` ← `assets/flowers/gemini_generated_video_f8f3e846.mp4`（用户自有仰拍月季花穹视频，1280×720，10s）
+- `assets/media/hero-canopy-poster.jpg` ← 从 `hero-canopy.mp4` 抽取的 1280×720 真实首帧（298 KB）
+- `assets/media/rose-arch-wall.webp` ← `assets/flowers/Gemini_Generated_Image_6417c9274c930a3b.png`（285 KB，原生 RGBA 透明）
+- `assets/media/rose-macro-backlit.webp` ← `assets/flowers/Gemini_Generated_Image_6417c9274c930a3b (1).png`（264 KB，原生 RGBA 透明）
+- `assets/media/rose-vine-mid.webp` ← `assets/flowers/Gemini_Generated_Image_6417c9274c930a3b (2).png`（279 KB，原生 RGBA 透明）
+- `assets/media/rose-vine-slender.webp` ← `assets/flowers/Gemini_Generated_Image_6417c9274c930a3b (3).png`（216 KB，原生 RGBA 透明）
+- `assets/media/edu-login.jpg` ← `assets/img/edu-login.jpg`（`edu_agent` 真实教务登录界面截图）
