@@ -18,20 +18,69 @@
     heroObs.observe(hero);
   }
 
-  /* 2. Hero video reduced-motion and mobile autoplay recovery (unified 2K source) */
+  /* 2. Mobile collapsible navigation menu */
+  const menuToggle = document.getElementById('menu-toggle');
+  const mobileNav = document.getElementById('mobile-nav');
+  if (menuToggle && mobileNav && header) {
+    const setMenuOpen = (open) => {
+      menuToggle.setAttribute('aria-expanded', String(open));
+      menuToggle.setAttribute('aria-label', open ? '收起导航菜单' : '展开导航菜单');
+      mobileNav.hidden = !open;
+      header.classList.toggle('is-menu-open', open);
+    };
+
+    menuToggle.addEventListener('click', () => {
+      const isOpen = menuToggle.getAttribute('aria-expanded') === 'true';
+      setMenuOpen(!isOpen);
+    });
+
+    mobileNav.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => setMenuOpen(false));
+    });
+
+    document.addEventListener('click', (event) => {
+      if (mobileNav.hidden) return;
+      if (!header.contains(event.target)) {
+        setMenuOpen(false);
+      }
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && !mobileNav.hidden) {
+        setMenuOpen(false);
+        menuToggle.focus();
+      }
+    });
+
+    window.addEventListener('resize', () => {
+      if (window.innerWidth > 680 && !mobileNav.hidden) {
+        setMenuOpen(false);
+      }
+    });
+  }
+
+  /* 3. Hero video reduced-motion, network-aware loading & mobile autoplay recovery */
   const heroVideo = document.getElementById('hero-video');
   if (heroVideo) {
     heroVideo.muted = true;
     heroVideo.defaultMuted = true;
 
+    const conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+    const isConstrainedNetwork = Boolean(
+      conn && (conn.saveData || conn.effectiveType === 'slow-2g' || conn.effectiveType === '2g')
+    );
+
     const tryPlay = () => {
-      if (prefersReduced) return;
+      if (prefersReduced || isConstrainedNetwork) return;
       heroVideo.play().catch(() => {});
     };
 
-    if (prefersReduced) {
-      heroVideo.pause();
-    } else {
+    if (!prefersReduced && !isConstrainedNetwork) {
+      const videoSrc = heroVideo.dataset.src;
+      if (videoSrc && !heroVideo.getAttribute('src')) {
+        heroVideo.src = videoSrc;
+        heroVideo.preload = 'auto';
+      }
       tryPlay();
       heroVideo.addEventListener('canplay', tryPlay, { once: true });
       document.addEventListener('visibilitychange', () => {
@@ -45,15 +94,17 @@
     }
   }
 
-  /* 3. Scroll-spy nav highlighting (maps all 3 works sections to #works) */
-  const navLinks = Array.from(document.querySelectorAll('.site-nav a[href^="#"]'));
+  /* 4. Scroll-spy nav highlighting (syncs desktop & mobile nav) */
+  const navLinks = Array.from(document.querySelectorAll('.site-nav a[href^="#"], .mobile-nav a[href^="#"]'));
   const sectionToNav = new Map([
+    ['#top', '#top'],
     ['#experience', '#experience'],
     ['#works', '#works'],
     ['.section-works-lower', '#works'],
     ['#jsrev', '#works'],
-    ['#skills', '#skills'],
     ['#stack', '#stack'],
+    ['#skills', '#skills'],
+    ['#contact', '#contact'],
   ]);
   const observedTargets = Array.from(sectionToNav.entries())
     .map(([sel, navHref]) => ({ el: document.querySelector(sel), navHref }))
@@ -77,7 +128,7 @@
     observedTargets.forEach((item) => spy.observe(item.el));
   }
 
-  /* 4. Staggered reveal on scroll */
+  /* 5. Staggered reveal on scroll */
   const revealItems = Array.from(document.querySelectorAll('.reveal-item'));
   if (!prefersReduced && revealItems.length && 'IntersectionObserver' in window) {
     const revealObs = new IntersectionObserver(
@@ -100,7 +151,7 @@
     revealItems.forEach((el) => el.classList.add('is-revealed'));
   }
 
-  /* 5. Curated Agent Skills Spotlight Switcher */
+  /* 6. Curated AI Engineering Workflows Spotlight Switcher */
   const skillsData = [
     {
       repo: 'multica-ai / karpathy-skills',
@@ -190,7 +241,7 @@
     });
   });
 
-  /* 8. One-click copy email with toast & tactile button feedback */
+  /* 7. One-click copy email with toast & tactile button feedback */
   const toast = document.getElementById('toast');
   let toastTimer = null;
 

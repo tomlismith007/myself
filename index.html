@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>tom · AI 全栈开发工程师</title>
-  <meta name="description" content="tom（tomlismith007），AI 全栈开发工程师。聚焦 AI 与模型开发、上下文工程、Agent 系统与全栈界面，端到端构建完整可用的 AI 原生产品。">
-  <meta property="og:title" content="tom · AI 全栈开发工程师">
-  <meta property="og:description" content="从模型能力与上下文工程出发，端到端构建完整可用的 AI 原生产品。">
+  <title>tom · AI 全栈开发者</title>
+  <meta name="description" content="tom（tomlismith007），AI 全栈开发者。把复杂业务流程做成可落地的 AI 应用，覆盖对话助手、工作流编排与全栈工程交付。">
+  <meta property="og:title" content="tom · AI 全栈开发者">
+  <meta property="og:description" content="把复杂业务流程做成可落地的 AI 应用。">
   <meta property="og:type" content="website">
   <meta property="og:image" content="assets/media/hero-canopy-poster.jpg">
   <meta name="theme-color" content="#FAF8F4">
@@ -21,20 +21,49 @@
   <a class="skip-link" href="#main">跳到主要内容</a>
 
   <header class="site-header" id="site-header">
-    <div class="header-capsule">
-      <a class="brand" href="#top" aria-label="tom 返回顶部">
-        <img class="brand-avatar" src="assets/media/avatar-mark.webp" alt="" width="26" height="26" decoding="async">
-        <span>tom</span>
-      </a>
-      <nav class="site-nav" aria-label="主导航">
+    <div class="header-shell">
+      <div class="header-capsule">
+        <a class="brand" href="#top" aria-label="tom 返回顶部">
+          <img class="brand-avatar" src="assets/media/avatar-mark.webp" alt="" width="26" height="26" decoding="async">
+          <span>tom</span>
+        </a>
+        <nav class="site-nav" aria-label="主导航">
+          <a href="#experience">经历</a>
+          <a href="#works">作品</a>
+          <a href="#stack">能力</a>
+          <a href="#skills">工作流</a>
+        </nav>
+        <div class="header-actions">
+          <button class="btn-header-copy" type="button" data-copy="3289243350@qq.com">复制邮箱</button>
+          <button
+            class="btn-menu-toggle"
+            id="menu-toggle"
+            type="button"
+            aria-expanded="false"
+            aria-controls="mobile-nav"
+            aria-label="展开导航菜单"
+          >
+            <svg class="menu-icon menu-icon-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true">
+              <path d="M4 7h16"/>
+              <path d="M4 12h16"/>
+              <path d="M4 17h16"/>
+            </svg>
+            <svg class="menu-icon menu-icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true">
+              <path d="M6 6l12 12"/>
+              <path d="M18 6l-12 12"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <nav class="mobile-nav" id="mobile-nav" aria-label="移动端导航" hidden>
+        <a href="#top">首页</a>
         <a href="#experience">经历</a>
         <a href="#works">作品</a>
-        <a href="#skills">Skills</a>
-        <a href="#stack">技术栈</a>
+        <a href="#stack">能力</a>
+        <a href="#skills">工作流</a>
+        <a href="#contact">联系</a>
       </nav>
-      <div class="header-actions">
-        <button class="btn-header-copy" type="button" data-copy="3289243350@qq.com">复制邮箱</button>
-      </div>
     </div>
   </header>
 
@@ -45,14 +74,13 @@
         <video
           id="hero-video"
           class="hero-video"
-          src="assets/media/hero-canopy.mp4"
+          data-src="assets/media/hero-canopy.mp4"
           poster="assets/media/hero-canopy-poster.jpg"
-          autoplay
           muted
           loop
           playsinline
           webkit-playsinline
-          preload="auto"
+          preload="none"
           disablepictureinpicture
         ></video>
         <div class="hero-scrim-bottom"></div>
@@ -60,18 +88,17 @@
 
       <div class="hero-content">
         <div class="hero-text">
-          <h1 class="hero-title"><span class="hero-seg">tom ·</span> <span class="hero-seg">AI 全栈开发工程师</span></h1>
-          <p class="hero-lead"><span class="hero-seg">聚焦 AI 模型、UI 设计、</span><span class="hero-seg">Agent 编排与真实业务全栈开发</span></p>
+          <h1 class="hero-title"><span class="hero-seg">tom ·</span> <span class="hero-seg">AI 全栈开发者</span></h1>
+          <p class="hero-lead"><span class="hero-seg">把复杂业务流程，</span><span class="hero-seg">做成可落地的 AI 应用。</span></p>
           <div class="hero-actions">
-            <a class="btn-primary" href="#works">进入作品集</a>
+            <a class="btn-primary" href="#works">查看作品</a>
             <a class="btn-secondary-hero" href="https://github.com/tomlismith007" target="_blank" rel="noopener">GitHub</a>
           </div>
-          <p class="hero-signature">ruinex，与你探索无限未来</p>
         </div>
       </div>
     </section>
 
-    <!-- Continuous Upper Garden Flow: Top Hanging Garland + Unbroken Left Wall bridging Overview -> Works (edu_agent) -->
+    <!-- Continuous Upper Garden Flow: Top Hanging Garland + Unbroken Left Wall bridging Experience -> Works (edu_agent) -->
     <div class="garden-flow-upper">
       <figure class="vine-top-garland" aria-hidden="true">
         <img
@@ -97,40 +124,27 @@
         >
       </figure>
 
-      <!-- 2. Experience Monograph Ledger (Scheme C: Education, Current Role, Internship, Research, Competition) -->
+      <!-- 2. Experience Ledger (Business-first, concise, verifiable) -->
       <section class="section-overview" id="experience" aria-labelledby="experience-heading">
         <div class="corridor-layout">
           <div class="corridor-left-main">
             <div class="section-intro-row exp-intro-row">
-              <h2 class="section-title reveal-item" id="experience-heading">教育、实习与工作经历</h2>
-              <p class="section-aside reveal-item">从校园计算机基础到真实企业业务，开源与个人项目在下一部分展开。</p>
+              <h2 class="section-title reveal-item" id="experience-heading">经历与业务成果</h2>
+              <p class="section-aside reveal-item">按业务价值与交付结果梳理，开源作品与技术细节在下一部分展开。</p>
             </div>
 
             <ol class="exp-ledger">
               <li class="exp-ledger-row reveal-item">
                 <div class="exp-rail">
-                  <span class="exp-kind">教育</span>
-                  <span class="exp-date">本科</span>
-                </div>
-                <div class="exp-body">
-                  <div class="exp-title-line">
-                    <h3>湖南某高校</h3>
-                    <span class="exp-org">数据科学与大数据技术</span>
-                  </div>
-                  <p class="exp-copy">主修算法设计与分析、数据库原理、数据分析与挖掘、计算机网络、操作系统原理等课程；22 年接触 AI，23、24 年接触 AI 编程，在校园借助 AI 编程赚第一桶金，25、26 年继续深入学习和了解 AI；在校期间获校级一、二等奖学金及「挑战杯」校赛一等奖等多项荣誉。</p>
-                </div>
-              </li>
-
-              <li class="exp-ledger-row reveal-item">
-                <div class="exp-rail">
-                  <span class="exp-kind">目前在职</span>
+                  <span class="exp-kind">在职 · 看机会</span>
                   <span class="exp-date">至今</span>
                 </div>
                 <div class="exp-body">
                   <div class="exp-title-line">
                     <h3>广州某科技公司</h3>
-                    <span class="exp-org">负责 AI 全栈开发</span>
+                    <span class="exp-org">AI 全栈开发</span>
                   </div>
+                  <p class="exp-copy">负责 AI 应用全栈研发与业务流程落地，目前在职，开放合适的新机会与技术合作交流。</p>
                 </div>
               </li>
 
@@ -145,14 +159,14 @@
                     <span class="exp-org">企业薪资绩效管理系统</span>
                   </div>
                   <ul class="exp-bullets">
-                    <li>基于 AI Agent、MCP 与 Skills 完成从需求拆解、Prompt 与架构设计、数据库建模到 MVP 落地的全流程开发。</li>
-                    <li>整合钉钉、智能绩效、北森等多源 API，构建可复用的工具调用链路支撑薪资自动计算。</li>
-                    <li>开发业务操作与配置页面，替代原 Excel 跨表核算流程，预计人工核算时间缩短约 70%。</li>
+                    <li>参与企业薪资绩效管理系统研发，基于 AI Agent 与工作流整合钉钉、绩效及人事等多源业务系统数据，接入统一处理流程。</li>
+                    <li>开发业务操作与配置页面，减少薪资核算中的人工跨表操作与重复录入，让业务流程更清晰、可追溯。</li>
+                    <li>与产品、数据和业务方协作，完成需求拆解、数据建模与联调，推动功能从原型走向可用版本。</li>
                   </ul>
                   <div class="exp-stats">
-                    <span>全流程 MVP</span>
-                    <span>多源 API 整合</span>
-                    <span>提效约 70%</span>
+                    <span>多源系统整合</span>
+                    <span>流程可追溯</span>
+                    <span>原型到可用版本</span>
                   </div>
                 </div>
               </li>
@@ -165,13 +179,9 @@
                 <div class="exp-body">
                   <div class="exp-title-line">
                     <h3>保险数据可视化科研项目</h3>
-                    <span class="exp-org">导师主导 · 独立负责后端</span>
+                    <span class="exp-org">独立负责后端</span>
                   </div>
-                  <p class="exp-copy">独立负责 Python / Pandas / NumPy 数据清洗、脱敏、特征工程与指标看板后端开发，累计产出 6 个核心数据模型，成果支撑导师科研论文并交付合作方使用。</p>
-                  <div class="exp-stats">
-                    <span>独立后端</span>
-                    <span>6 个核心数据模型</span>
-                  </div>
+                  <p class="exp-copy">负责 Python 数据清洗、脱敏与指标看板后端接口开发，产出 6 个核心数据模型并交付合作方与论文研究使用。</p>
                 </div>
               </li>
 
@@ -182,14 +192,24 @@
                 </div>
                 <div class="exp-body">
                   <div class="exp-title-line">
-                    <h3>中国国际大学生创新大赛项目</h3>
+                    <h3>中国国际大学生创新大赛</h3>
                     <span class="exp-org">前后端核心开发</span>
                   </div>
-                  <p class="exp-copy">负责前后端核心模块开发与联调，推动项目原型落地与演示，独立撰写并审核计划书技术章节。</p>
-                  <div class="exp-stats">
-                    <span>湖南省省赛三等奖</span>
-                    <span>校赛一等奖</span>
+                  <p class="exp-copy">负责前后端核心模块开发与联调，推动项目原型演示落地，获湖南省省赛三等奖、校赛一等奖。</p>
+                </div>
+              </li>
+
+              <li class="exp-ledger-row reveal-item">
+                <div class="exp-rail">
+                  <span class="exp-kind">教育</span>
+                  <span class="exp-date">本科</span>
+                </div>
+                <div class="exp-body">
+                  <div class="exp-title-line">
+                    <h3>湖南某高校</h3>
+                    <span class="exp-org">数据科学与大数据技术</span>
                   </div>
+                  <p class="exp-copy">系统修读算法设计、数据库原理、计算机网络与操作系统等课程，在校获校级一、二等奖学金及「挑战杯」校赛一等奖。</p>
                 </div>
               </li>
             </ol>
@@ -202,7 +222,7 @@
         <div class="corridor-layout">
           <div class="corridor-left-main">
             <div class="works-head">
-              <h2 class="section-title reveal-item" id="works-heading">核心开源作品</h2>
+              <h2 class="section-title reveal-item" id="works-heading">代表作品</h2>
             </div>
 
             <article class="work-spread reveal-item">
@@ -213,22 +233,23 @@
                     <svg class="work-ext-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
                   </a>
                 </h3>
-                <p class="work-subtitle">高校教务 AI 智能助手 · LangChain + LangGraph</p>
+                <p class="work-subtitle">AI 应用 · 教务系统 · 全栈开发</p>
                 <p class="work-desc">
-                  基于 LangGraph 构建的强约束教务 Agent，支持成绩、课表、学分查询与培养方案检索。内置长对话自动摘要、瞬时故障重试与工具错误自愈三层中间件；检索链路采用三层查询路由、BM25 与向量 RRF 融合召回、重排序及 hash 增量索引。
+                  面向高校教务场景的 AI 助手，支持查询成绩、课表、学分和培养方案，让常见教务问题可以用自然语言直接处理。
                 </p>
+                <ul class="work-points">
+                  <li>独立完成教务数据接入、查询流程与网页界面开发，覆盖常见教务查询场景。</li>
+                  <li>基于 LangChain 1.x <code>createAgent</code> 组织工具调用与文档检索，并加入权限校验、异常处理与缓存机制，降低误查询和重复操作。</li>
+                  <li>项目已开源，包含完整实现说明、离线问答评测用例与使用入口。</li>
+                </ul>
                 <dl class="work-specs">
                   <div>
-                    <dt>核心技术</dt>
-                    <dd>TypeScript · LangGraph · 多路 RAG</dd>
+                    <dt>我的职责</dt>
+                    <dd>端到端架构 · 教务数据接入 · 全栈开发</dd>
                   </div>
                   <div>
-                    <dt>安全与缓存</dt>
-                    <dd>SSRF 校验 · AES-256-GCM · TTL + LRU + single-flight</dd>
-                  </div>
-                  <div>
-                    <dt>实测验证</dt>
-                    <dd>hit@4 ≥ 0.85 · 8 类教务页面 · 40+ 离线快照回归</dd>
+                    <dt>核心实现</dt>
+                    <dd>TypeScript · LangChain 1.x createAgent · 混合检索 · 安全与缓存</dd>
                   </div>
                 </dl>
               </div>
@@ -244,7 +265,7 @@
                     decoding="async"
                   >
                 </a>
-                <figcaption>edu_agent 实拍界面：对接高校 CAS 单点登录的教务数据入口</figcaption>
+                <figcaption>edu_agent 实拍界面：对接高校统一身份认证的教务查询入口</figcaption>
               </figure>
             </article>
           </div>
@@ -264,7 +285,7 @@
       >
     </figure>
 
-    <!-- Continuous Mid Garden Flow: Unbroken Right Climbing Wall bridging dsh-ruinex -> jsrev -->
+    <!-- Continuous Mid Garden Flow: Unbroken Right Climbing Wall bridging dsh-ruinex -> compact jsrev -->
     <div class="garden-flow-mid">
       <figure class="vine-right-continuous" aria-hidden="true">
         <img
@@ -286,14 +307,14 @@
                 <a class="work-media-link work-media-link-light" href="https://github.com/tomlismith007/dsh-ruinex" target="_blank" rel="noopener" aria-label="打开 dsh-ruinex GitHub 仓库">
                   <img
                     src="assets/media/dsh-ruinex.jpg"
-                    alt="dsh-ruinex 实拍界面：Windows 桌面端三栏圆角工作台与空白页 26 周 Token 用量热力图"
+                    alt="dsh-ruinex 实拍界面：桌面 AI 工作台三栏界面与 26 周 Token 用量热力图"
                     width="1600"
                     height="860"
                     loading="lazy"
                     decoding="async"
                   >
                 </a>
-                <figcaption>dsh-ruinex 实拍界面：DSH Desktop 三栏工作台与空白页 26 周 Token 用量热力图</figcaption>
+                <figcaption>dsh-ruinex 实拍界面：桌面 AI 工作台界面增强与 26 周用量统计视图</figcaption>
               </figure>
 
               <div class="work-copy">
@@ -303,22 +324,23 @@
                     <svg class="work-ext-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
                   </a>
                 </h3>
-                <p class="work-subtitle">DSH Desktop 的 Ruinex 工作台与 UI 增强插件</p>
+                <p class="work-subtitle">桌面 AI 工作台 · 界面与效率增强插件</p>
                 <p class="work-desc">
-                  面向 Windows 桌面端 DSH Desktop（0.2.x–0.4.x）的非侵入式工作台增强插件，向多 Agent 编排演进。不替换宿主 React 节点、不接管宿主插槽，提供三栏圆角卡片壳层、Windows 原生标题栏合并、两级模型选择器、IndexedDB 草稿记忆与空白页 26 周 Token 用量热力图。
+                  一个面向桌面 AI 工作台（DSH Desktop）的界面增强工具，把模型切换、草稿记忆和使用统计整合到更顺手的操作界面中，提升高频使用场景下的效率。
                 </p>
+                <ul class="work-points">
+                  <li>采用非侵入式扩展方式，在不破坏宿主应用原有结构的前提下提供三栏工作台、两级模型切换与本地草稿记忆。</li>
+                  <li>内置空白页 26 周 Token 用量热力图，直观呈现高频调用趋势。</li>
+                  <li>配套自动化单元测试与完整卸载清理流程，保证跨版本稳定运行。</li>
+                </ul>
                 <dl class="work-specs">
                   <div>
-                    <dt>核心架构</dt>
-                    <dd>TypeScript · 零宿主 DOM 侵入 · ESM 客户端接口</dd>
+                    <dt>我的职责</dt>
+                    <dd>插件架构 · 交互体验优化 · 前端工程实现</dd>
                   </div>
                   <div>
-                    <dt>交互能力</dt>
-                    <dd>锚定侧栏 · 两级模型选择器 · 26 周 Token 热力图</dd>
-                  </div>
-                  <div>
-                    <dt>质量门禁</dt>
-                    <dd>216 项 node:test 单测 · 1.5 MB 产物预算 · 完整卸载清理</dd>
+                    <dt>核心实现</dt>
+                    <dd>TypeScript · 非侵入式扩展 · IndexedDB · 自动化测试</dd>
                   </div>
                 </dl>
               </div>
@@ -327,55 +349,36 @@
         </div>
       </section>
 
-      <!-- 4. jsrev Concise Editorial Showcase (continues seamlessly along the right wall across the seam) -->
+      <!-- 4. Compact Supporting Tool: jsrev -->
       <section class="section-jsrev" id="jsrev" aria-labelledby="jsrev-heading">
         <div class="corridor-layout">
           <div class="corridor-right-main">
-            <div class="jsrev-head reveal-item">
-              <h2 class="section-title" id="jsrev-heading">
-                <a class="work-title-link" href="https://github.com/tomlismith007/jsrev" target="_blank" rel="noopener">
-                  <span>jsrev</span>
-                  <svg class="work-ext-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
-                </a>
-              </h2>
-              <p class="work-subtitle">面向 Coding Agent 的双引擎浏览器逆向 MCP 工具包</p>
-              <p class="jsrev-lead">
-                单一插件融合 Chromium CDP 断点调试与 Camoufox 反指纹插桩双引擎，仅限授权目标、证据驱动交付；已在授权场景下直接为 edu_agent 打通高校 CAS 登录与 8 类教务页面链路。
-              </p>
-            </div>
-
-            <div class="jsrev-grid">
-              <article class="jsrev-item reveal-item">
-                <p class="jsrev-item-meta">engines/chrome/ · js-reverse-mcp v4.0.3</p>
-                <h3>Chrome 调试引擎</h3>
-                <p>Chromium CDP 真断点、调用栈分析与网络 / WebSocket 帧级取证。</p>
-              </article>
-
-              <article class="jsrev-item reveal-item">
-                <p class="jsrev-item-meta">engines/firefox/ · camoufox-reverse-mcp v1.2.0</p>
-                <h3>Firefox 插桩引擎</h3>
-                <p>Camoufox 反指纹运行环境、Hook / AST 动态插桩与 JSVMP 探测。</p>
-              </article>
-
-              <article class="jsrev-item reveal-item">
-                <p class="jsrev-item-meta">skills/jsrev/ · hooks/</p>
-                <h3>方法论 Skill 与会话 Hook</h3>
-                <p>启动自动健康探针与反爬分类路由，内置 /jsrev:doctor 与 /jsrev:task 命令。</p>
-              </article>
-
-              <article class="jsrev-item reveal-item">
-                <p class="jsrev-item-meta">cli/jsrev.mjs · evals/</p>
-                <h3>零依赖 CLI 与评测集</h3>
-                <p>支持 MCP 握手、加密识别、沙箱与证据归档，配套 29 项触发与合规评测 + 10 项路由评测。</p>
-              </article>
-            </div>
+            <article class="jsrev-compact reveal-item">
+              <div class="jsrev-compact-main">
+                <p class="jsrev-kicker">延伸工具 · 开源仓库</p>
+                <h2 class="jsrev-compact-title" id="jsrev-heading">
+                  <a class="work-title-link" href="https://github.com/tomlismith007/jsrev" target="_blank" rel="noopener">
+                    <span>jsrev</span>
+                    <svg class="work-ext-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+                  </a>
+                </h2>
+                <p class="jsrev-lead">
+                  用于网页接口调试、登录流程分析和页面数据解析的开发者工具集，仅限授权场景使用，曾用于支撑 edu_agent 的教务接口接入与联调。
+                </p>
+              </div>
+              <div class="jsrev-compact-meta">
+                <span>浏览器调试 MCP 工具包</span>
+                <span>CLI 与合规约束</span>
+                <a class="jsrev-compact-link" href="https://github.com/tomlismith007/jsrev" target="_blank" rel="noopener">查看 GitHub 仓库</a>
+              </div>
+            </article>
           </div>
         </div>
       </section>
     </div>
 
-    <!-- 5. Curated Agent Skills Index (Return vine bridge centerline-welds Right Wall bottom across seam) -->
-    <section class="section-skills" id="skills" aria-labelledby="skills-heading">
+    <!-- 5. Core Capabilities (4 capability groups, Sunlit Linen #F2EFE9 + Return S-curve vine bridge) -->
+    <section class="section-stack" id="stack" aria-labelledby="stack-heading">
       <figure class="vine-bridge-seam" aria-hidden="true">
         <img
           src="assets/media/rose-seam-bridge.webp"
@@ -388,8 +391,37 @@
       </figure>
       <div class="container">
         <div class="section-intro-row">
-          <h2 class="section-title reveal-item" id="skills-heading">日常实践的 8 个 Agent Skills</h2>
-          <p class="section-aside reveal-item">用明确规范与工程护栏约束 AI 编码，拒绝幻觉、过度工程与模板味。</p>
+          <h2 class="section-title reveal-item" id="stack-heading">核心能力</h2>
+          <p class="section-aside reveal-item">按能解决的问题分组，不堆砌全部工具名词；具体代码实现可在 GitHub 查看。</p>
+        </div>
+
+        <div class="stack-grid">
+          <article class="stack-column reveal-item">
+            <h3>AI 应用开发</h3>
+            <p>对话助手、知识库检索、工具调用与工作流编排，基于 LangChain、MCP 与 Agent 规范将大模型能力接入真实业务。</p>
+          </article>
+          <article class="stack-column reveal-item">
+            <h3>全栈开发</h3>
+            <p>Web 页面交互、后端接口设计、数据库建模与第三方 API 集成，主力围绕 TypeScript、Python 与现代前端工程交付。</p>
+          </article>
+          <article class="stack-column reveal-item">
+            <h3>工程保障</h3>
+            <p>单元测试、离线评测用例、日志排查、缓存策略、鉴权与安全校验、版本管理，保证系统长期稳定可维护。</p>
+          </article>
+          <article class="stack-column reveal-item">
+            <h3>协作与交付</h3>
+            <p>业务需求拆解、快速原型验证、跨团队联调、代码评审与文档沉淀，推动方案从想法走到稳定可用的线上版本。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Curated AI Engineering Workflows (Warm Alabaster #FAF8F4) -->
+    <section class="section-skills" id="skills" aria-labelledby="skills-heading">
+      <div class="container">
+        <div class="section-intro-row">
+          <h2 class="section-title reveal-item" id="skills-heading">日常实践的 AI 研发工作流</h2>
+          <p class="section-aside reveal-item">在日常 AI 辅助编程中高频使用的 8 套开源工程规范，用于约束代码质量、设计一致性与验证门禁。</p>
         </div>
 
         <div class="skills-split">
@@ -417,7 +449,7 @@
             </div>
           </aside>
 
-          <ul class="skills-index" id="skills-index" aria-label="Agent Skills 列表">
+          <ul class="skills-index" id="skills-index" aria-label="AI 研发工作流列表">
             <li>
               <button class="skill-row is-active" type="button" data-skill="0" aria-pressed="true">
                 <span class="skill-row-name">Karpathy Skills</span>
@@ -503,31 +535,6 @@
       </div>
     </section>
 
-    <!-- 6. Tech Stack & Engineering Capabilities -->
-    <section class="section-stack" id="stack" aria-labelledby="stack-heading">
-      <div class="container">
-        <div class="section-intro-row">
-          <h2 class="section-title reveal-item" id="stack-heading">技术栈与工程能力</h2>
-          <p class="section-aside reveal-item">从 AI 模型评估、上下文与 Agent 编排，到前后端全栈交付的完整工具箱。</p>
-        </div>
-
-        <div class="stack-grid">
-          <article class="stack-column reveal-item">
-            <h3>模型、上下文与 Agent</h3>
-            <p>Context Engineering、AI 模型评估与网关（OpenAI / Anthropic 兼容代理）、MCP、Agent Skills、Harness Engineering、Prompt 约束、Function Calling、Claude Code、Codex。</p>
-          </article>
-          <article class="stack-column reveal-item">
-            <h3>编排框架与工程验证</h3>
-            <p>LangChain、LangGraph、多路混合 RAG、向量与 BM25 RRF 融合、离线快照与双引擎评测集、Dify、Coze、n8n、浏览器协议与 API 集成。</p>
-          </article>
-          <article class="stack-column reveal-item">
-            <h3>全栈语言与产品界面</h3>
-            <p>TypeScript、Python、JavaScript、Go、Rust、Java、React、Vue、HTML / CSS、Flask、Spring Boot、MySQL、PostgreSQL、Git。</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
     <!-- 7. Contact & Designed Botanical Close -->
     <footer class="site-footer" id="contact" aria-labelledby="contact-heading">
       <div class="footer-media" aria-hidden="true">
@@ -544,7 +551,7 @@
       <div class="footer-main">
         <div class="footer-top">
           <h2 class="footer-title reveal-item" id="contact-heading">期待与你把想法做成能用的产品</h2>
-          <p class="footer-lead reveal-item">现居广州，正在寻找 AI 全栈开发工程师相关机会与技术合作，欢迎直接发邮件或在 GitHub 交流。</p>
+          <p class="footer-lead reveal-item">现居广州，目前在职，开放 AI 全栈开发相关机会与技术合作，欢迎直接发邮件或在 GitHub 交流。</p>
 
           <div class="footer-cta-row reveal-item">
             <button class="btn-apricot" type="button" data-copy="3289243350@qq.com">复制联系邮箱</button>
@@ -554,12 +561,11 @@
 
         <div class="footer-links-grid">
           <nav class="footer-nav" aria-label="页脚导航">
-            <a href="#top">回到花穹首屏</a>
-            <a href="#experience">教育与工作经历</a>
-            <a href="#works">核心开源作品</a>
-            <a href="#jsrev">jsrev 逆向工具包</a>
-            <a href="#skills">Agent Skills</a>
-            <a href="#stack">技术栈</a>
+            <a href="#top">回到首屏</a>
+            <a href="#experience">经历与业务成果</a>
+            <a href="#works">代表作品</a>
+            <a href="#stack">核心能力</a>
+            <a href="#skills">AI 研发工作流</a>
           </nav>
 
           <div class="footer-outbound">
@@ -570,8 +576,8 @@
         </div>
 
         <div class="footer-bottom">
-          <span>© 2026 tom · AI 全栈开发工程师</span>
-          <span>好奇智能如何构建，更专注它如何真正交付</span>
+          <span>© 2026 tom · AI 全栈开发者</span>
+          <span>把复杂业务流程做成可落地的 AI 应用</span>
         </div>
       </div>
     </footer>
