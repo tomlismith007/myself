@@ -18,13 +18,39 @@
     heroObs.observe(hero);
   }
 
-  /* 2. Hero video reduced-motion handling */
+  /* 2. Hero video responsive source, reduced-motion, and mobile autoplay recovery */
   const heroVideo = document.getElementById('hero-video');
   if (heroVideo) {
+    heroVideo.muted = true;
+    heroVideo.defaultMuted = true;
+
+    const saveData = Boolean(navigator.connection && navigator.connection.saveData);
+    const preferMobile = window.matchMedia('(max-width: 768px)').matches || saveData;
+    const targetSrc = preferMobile ? heroVideo.dataset.srcMobile : heroVideo.dataset.srcDesktop;
+
+    if (targetSrc && heroVideo.currentSrc && !heroVideo.currentSrc.endsWith(targetSrc)) {
+      heroVideo.src = targetSrc;
+      heroVideo.load();
+    }
+
+    const tryPlay = () => {
+      if (prefersReduced) return;
+      heroVideo.play().catch(() => {});
+    };
+
     if (prefersReduced) {
       heroVideo.pause();
     } else {
-      heroVideo.play().catch(() => {});
+      tryPlay();
+      heroVideo.addEventListener('canplay', tryPlay, { once: true });
+      document.addEventListener('visibilitychange', () => {
+        if (!document.hidden && heroVideo.paused) tryPlay();
+      });
+      const unlockPlay = () => {
+        if (heroVideo.paused) tryPlay();
+      };
+      window.addEventListener('touchstart', unlockPlay, { once: true, passive: true });
+      window.addEventListener('pointerdown', unlockPlay, { once: true, passive: true });
     }
   }
 
