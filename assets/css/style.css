@@ -1232,10 +1232,18 @@ button {
     display: none;
   }
 
+  .hero-video {
+    object-position: 38% 36%;
+  }
+
+  .hero-scrim-bottom {
+    height: 60%;
+  }
+
   .hero-content {
     flex-direction: column;
     align-items: flex-start;
-    padding-bottom: clamp(72px, 14vh, 120px);
+    padding-bottom: clamp(44px, 7vh, 64px);
   }
 
   .hero-title {
@@ -1243,11 +1251,12 @@ button {
   }
 
   .hero-lead {
-    font-size: var(--step-body);
+    font-size: var(--step-small);
+    line-height: 1.65;
   }
 
   .hero-signature {
-    margin-top: 28px;
+    margin-top: 22px;
   }
 
   .vine-left-continuous,

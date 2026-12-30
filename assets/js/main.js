@@ -18,20 +18,11 @@
     heroObs.observe(hero);
   }
 
-  /* 2. Hero video responsive source, reduced-motion, and mobile autoplay recovery */
+  /* 2. Hero video reduced-motion and mobile autoplay recovery (unified 2K source) */
   const heroVideo = document.getElementById('hero-video');
   if (heroVideo) {
     heroVideo.muted = true;
     heroVideo.defaultMuted = true;
-
-    const saveData = Boolean(navigator.connection && navigator.connection.saveData);
-    const preferMobile = window.matchMedia('(max-width: 768px)').matches || saveData;
-    const targetSrc = preferMobile ? heroVideo.dataset.srcMobile : heroVideo.dataset.srcDesktop;
-
-    if (targetSrc && heroVideo.currentSrc && !heroVideo.currentSrc.endsWith(targetSrc)) {
-      heroVideo.src = targetSrc;
-      heroVideo.load();
-    }
 
     const tryPlay = () => {
       if (prefersReduced) return;
