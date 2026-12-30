@@ -307,6 +307,11 @@ button {
   text-wrap: balance;
 }
 
+.hero-seg {
+  display: inline-block;
+  white-space: nowrap;
+}
+
 .hero-lead {
   margin-top: 16px;
   font-size: var(--step-body);
@@ -1247,10 +1252,12 @@ button {
   }
 
   .hero-title {
-    font-size: var(--step-title);
+    font-size: clamp(1.375rem, 6.8vw, 1.875rem);
+    line-height: 1.22;
   }
 
   .hero-lead {
+    margin-top: 12px;
     font-size: var(--step-small);
     line-height: 1.65;
   }
